@@ -16,6 +16,7 @@ export const apps = [
   { name: 'AI Model Explorer', repo: 'ai-model-explorer', branch: 'master', url: 'https://aimodels.sjoerdvanloon.nl', hosting: 'vercel' },
   { name: 'MeepleMentor', repo: 'MeepleMentorV1', url: 'https://meeplementor.sjoerdvanloon.nl', hosting: 'vercel' },
   { name: 'ClusterLab', repo: 'ClusterLabV1', url: 'https://clusterlab.sjoerdvanloon.nl', hosting: 'vercel' },
+  { name: 'FilmAgenda', repo: 'FilmAgendaV1', url: 'https://filmagenda.sjoerdvanloon.nl', hosting: 'vercel' },
   { name: 'ErrorLog', repo: 'ErrorLogV1', url: 'https://errorlogv1-six.vercel.app', hosting: 'vercel' },
   { name: 'FeedbackKit', repo: 'FeedbackKitV1', url: 'https://feedbackkit.sjoerdvanloon.nl', hosting: 'vercel' }
 ];
@@ -34,5 +35,7 @@ export const libraries = [
   { name: 'PerfDash', repo: 'PerfDashV1' },
   { name: 'AppReg', repo: 'AppRegV1' },
   { name: 'ArkhamHorrorCore', repo: 'ArkhamHorrorCore' },
-  { name: 'Gaming Together Matters', repo: 'GamingTogetherMattersV1' }
+  { name: 'Gaming Together Matters', repo: 'GamingTogetherMattersV1' },
+  { name: 'FriendsAreForever', repo: 'FriendsAreForeverV1' },
+  { name: 'SimilarKit', repo: 'SimilarKitV1' }
 ];
