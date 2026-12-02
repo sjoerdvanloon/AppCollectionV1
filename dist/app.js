@@ -15,7 +15,7 @@
     book: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v15M3 4c4-1 6 0 9 2 3-2 5-3 9-2v15c-4-1-6 0-9 2-3-2-5-3-9-2Z"/></svg>',
     pin: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m16 3 5 5-4 2-2 6-3-1-7 7m7-7-4-4 6-2Z"/></svg>'
   };
-  const artwork = {'Expeditions Automa':0,'Sjoerds Projecten':1,'MiniPaint':2,'ArtAtlas':3,'Lost Cities Roll & Write':4,'Eldritch Horror':5,'Spellenkast':6,'Voltage Lab':7,'Pick a Pen: Crypts':8,'Reading Room':9,'FeedbackKit':10,'AI Model Explorer':11,'Flow Lab':12};
+  const artwork = {'Expeditions Automa':0,'Sjoerds Projecten':1,'MiniPaint':2,'ArtAtlas':3,'Lost Cities Roll & Write':4,'Eldritch Horror':5,'Spellenkast':6,'Voltage Lab':7,'Pick a Pen: Crypts':8,'Reading Room':9,'FeedbackKit':10,'AI Model Explorer':11,'Flow Lab':12,'Library tracker':14};
   function slug(name) {
     return name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
   }
