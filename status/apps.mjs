@@ -19,7 +19,8 @@ export const apps = [
   { name: 'FilmAgenda', repo: 'FilmAgendaV1', url: 'https://filmagenda.sjoerdvanloon.nl', hosting: 'vercel' },
   { name: 'ErrorLog', repo: 'ErrorLogV1', url: 'https://errorlogv1-six.vercel.app', hosting: 'vercel' },
   { name: 'FeedbackKit', repo: 'FeedbackKitV1', url: 'https://feedbackkit.sjoerdvanloon.nl', hosting: 'vercel' },
-  { name: 'Library tracker', repo: 'LibraryTrackerV1', url: 'https://librarytrackerv1.vercel.app', hosting: 'vercel' }
+  { name: 'Library tracker', repo: 'LibraryTrackerV1', url: 'https://librarytrackerv1.vercel.app', hosting: 'vercel' },
+  { name: 'EmailKit', repo: 'EmailKitV1', url: 'https://emailkit.sjoerdvanloon.nl', hosting: 'vercel' }
 ];
 
 // branch: the production branch when it is not 'main'.
