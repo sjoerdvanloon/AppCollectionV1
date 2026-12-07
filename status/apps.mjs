@@ -41,5 +41,6 @@ export const libraries = [
   { name: 'ArkhamHorrorCore', repo: 'ArkhamHorrorCore' },
   { name: 'Gaming Together Matters', repo: 'GamingTogetherMattersV1' },
   { name: 'FriendsAreForever', repo: 'FriendsAreForeverV1' },
-  { name: 'SimilarKit', repo: 'SimilarKitV1' }
+  { name: 'SimilarKit', repo: 'SimilarKitV1' },
+  { name: 'AdminKit', repo: 'AdminKitV1' }
 ];
