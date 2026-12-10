@@ -42,5 +42,6 @@ export const libraries = [
   { name: 'Gaming Together Matters', repo: 'GamingTogetherMattersV1' },
   { name: 'FriendsAreForever', repo: 'FriendsAreForeverV1' },
   { name: 'SimilarKit', repo: 'SimilarKitV1' },
-  { name: 'AdminKit', repo: 'AdminKitV1' }
+  { name: 'AdminKit', repo: 'AdminKitV1' },
+  { name: 'AssetKit', repo: 'AssetKitV1' }
 ];
