@@ -22,7 +22,8 @@ export const apps = [
   { name: 'Library tracker', repo: 'LibraryTrackerV1', url: 'https://librarytracker.sjoerdvanloon.nl', hosting: 'vercel' },
   { name: 'EmailKit', repo: 'EmailKitV1', url: 'https://emailkit.sjoerdvanloon.nl', hosting: 'vercel' },
   { name: 'WFC Playground', repo: 'WaveFunctionCollapseV1', url: 'https://wfclab.sjoerdvanloon.nl', hosting: 'vercel' },
-  { name: 'DreamQuester', repo: 'DreamQuesterV1', url: 'https://dreamcartographers.sjoerdvanloon.nl', hosting: 'vercel' }
+  { name: 'DreamQuester', repo: 'DreamQuesterV1', url: 'https://dreamcartographers.sjoerdvanloon.nl', hosting: 'vercel' },
+  { name: 'Shoot Them Again In The Body', repo: 'ShootThemAgainInTheBodyV2', url: 'https://shootthemagaininthebody.sjoerdvanloon.nl', hosting: 'vercel' }
 ];
 
 // branch: the production branch when it is not 'main'.
