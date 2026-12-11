@@ -26,7 +26,8 @@ export const apps = [
   { name: 'Shoot Them Again In The Body', repo: 'ShootThemAgainInTheBodyV2', url: 'https://shootthemagaininthebody.sjoerdvanloon.nl', hosting: 'vercel' },
   { name: 'Resource Graph', repo: 'ResourceGraphV1', url: 'https://resourcegraph.sjoerdvanloon.nl', hosting: 'vercel' },
   { name: 'NoisyMap', repo: 'NoisyMapV2', url: 'https://noisymap.sjoerdvanloon.nl', hosting: 'vercel' },
-  { name: 'TsSynth', repo: 'TsSynthV1', url: 'https://synth.sjoerdvanloon.nl', hosting: 'vercel' }
+  { name: 'TsSynth', repo: 'TsSynthV1', url: 'https://synth.sjoerdvanloon.nl', hosting: 'vercel' },
+  { name: 'Arcade', repo: 'ArcadeV1', url: 'https://arcade.sjoerdvanloon.nl', hosting: 'vercel' }
 ];
 
 // branch: the production branch when it is not 'main'.
