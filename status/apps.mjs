@@ -23,7 +23,10 @@ export const apps = [
   { name: 'EmailKit', repo: 'EmailKitV1', url: 'https://emailkit.sjoerdvanloon.nl', hosting: 'vercel' },
   { name: 'WFC Playground', repo: 'WaveFunctionCollapseV1', url: 'https://wfclab.sjoerdvanloon.nl', hosting: 'vercel' },
   { name: 'DreamQuester', repo: 'DreamQuesterV1', url: 'https://dreamcartographers.sjoerdvanloon.nl', hosting: 'vercel' },
-  { name: 'Shoot Them Again In The Body', repo: 'ShootThemAgainInTheBodyV2', url: 'https://shootthemagaininthebody.sjoerdvanloon.nl', hosting: 'vercel' }
+  { name: 'Shoot Them Again In The Body', repo: 'ShootThemAgainInTheBodyV2', url: 'https://shootthemagaininthebody.sjoerdvanloon.nl', hosting: 'vercel' },
+  { name: 'Resource Graph', repo: 'ResourceGraphV1', url: 'https://resourcegraph.sjoerdvanloon.nl', hosting: 'vercel' },
+  { name: 'NoisyMap', repo: 'NoisyMapV2', url: 'https://noisymap.sjoerdvanloon.nl', hosting: 'vercel' },
+  { name: 'TsSynth', repo: 'TsSynthV1', url: 'https://synth.sjoerdvanloon.nl', hosting: 'vercel' }
 ];
 
 // branch: the production branch when it is not 'main'.
