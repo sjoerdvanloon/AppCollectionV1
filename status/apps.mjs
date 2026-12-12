@@ -27,7 +27,8 @@ export const apps = [
   { name: 'Resource Graph', repo: 'ResourceGraphV1', url: 'https://resourcegraph.sjoerdvanloon.nl', hosting: 'vercel' },
   { name: 'NoisyMap', repo: 'NoisyMapV2', url: 'https://noisymap.sjoerdvanloon.nl', hosting: 'vercel' },
   { name: 'TsSynth', repo: 'TsSynthV1', url: 'https://synth.sjoerdvanloon.nl', hosting: 'vercel' },
-  { name: 'Arcade', repo: 'ArcadeV1', url: 'https://arcade.sjoerdvanloon.nl', hosting: 'vercel' }
+  { name: 'Arcade', repo: 'ArcadeV1', url: 'https://arcade.sjoerdvanloon.nl', hosting: 'vercel' },
+  { name: 'Voxel Siege', repo: 'VoxelSiegeV1', url: 'https://voxelsiegev1.vercel.app', hosting: 'vercel' }
 ];
 
 // branch: the production branch when it is not 'main'.
