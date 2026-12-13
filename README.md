@@ -40,6 +40,14 @@ In `dist/projects.js`, a building block has `category: 'Bouwstenen'` and a `kind
 
 A tool that only runs on your own computer has `local: true` and no `url`; its card says Alleen lokaal (HomeNetwork). `tests/site.test.mjs` checks these rules.
 
+`#project-<slug>` in the URL opens a project's details, for example `#project-filmagenda`. The slug follows the same rule as the illustration names.
+
+## Technique pages
+
+Every tech tag on a card and in the details links to a small English page about that technique: what it is, its pros and cons, the alternatives with when to choose them, and the projects that use it. `/tech` lists them all; `/tech.html?t=next-js` shows one.
+
+There is one template (`dist/tech.html`, `dist/tech.js`, `dist/tech.css`); the texts are in `dist/techniques.js`. A new name in a project's `stack` needs an entry there with the same name, and an entry that no project uses any more has to go: `tests/techniques.test.mjs` checks both. The alternatives are general advice, so look at them again now and then and update `window.techniquesChecked`.
+
 ## Status page and weekly report
 
 `/status` compares what each app runs live with GitHub: live commit, `main`, commits not yet live, `staging` and open PR counts, plus the newest tag of each building block. The list lives in `status/apps.mjs`; the collector in `status/collect.mjs` serves both `/api/status` (a Vercel Function, cached ten minutes) and `npm run status` (the weekly report in Markdown).

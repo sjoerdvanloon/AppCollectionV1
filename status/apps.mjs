@@ -17,7 +17,7 @@ export const apps = [
   { name: 'MeepleMentor', repo: 'MeepleMentorV1', url: 'https://meeplementor.sjoerdvanloon.nl', hosting: 'vercel' },
   { name: 'ClusterLab', repo: 'ClusterLabV1', url: 'https://clusterlab.sjoerdvanloon.nl', hosting: 'vercel' },
   { name: 'FilmAgenda', repo: 'FilmAgendaV1', url: 'https://filmagenda.sjoerdvanloon.nl', hosting: 'vercel' },
-  { name: 'ErrorLog', repo: 'ErrorLogV1', url: 'https://errorlogv1-six.vercel.app', hosting: 'vercel' },
+  { name: 'ErrorLog', repo: 'ErrorLogV1', url: 'https://errorlog.sjoerdvanloon.nl', hosting: 'vercel' },
   { name: 'FeedbackKit', repo: 'FeedbackKitV1', url: 'https://feedbackkit.sjoerdvanloon.nl', hosting: 'vercel' },
   { name: 'Library tracker', repo: 'LibraryTrackerV1', url: 'https://librarytracker.sjoerdvanloon.nl', hosting: 'vercel' },
   { name: 'EmailKit', repo: 'EmailKitV1', url: 'https://emailkit.sjoerdvanloon.nl', hosting: 'vercel' },
@@ -28,7 +28,10 @@ export const apps = [
   { name: 'NoisyMap', repo: 'NoisyMapV2', url: 'https://noisymap.sjoerdvanloon.nl', hosting: 'vercel' },
   { name: 'TsSynth', repo: 'TsSynthV1', url: 'https://synth.sjoerdvanloon.nl', hosting: 'vercel' },
   { name: 'Arcade', repo: 'ArcadeV1', url: 'https://arcade.sjoerdvanloon.nl', hosting: 'vercel' },
-  { name: 'Voxel Siege', repo: 'VoxelSiegeV1', url: 'https://voxelsiegev1.vercel.app', hosting: 'vercel' }
+  { name: 'Voxel Siege', repo: 'VoxelSiegeV1', url: 'https://voxelsiegev1.vercel.app', hosting: 'vercel' },
+  { name: 'Most Horrible Personal Page 1997', repo: 'MostHorriblePersonalPage1997', url: 'https://most-horrible-personal-page-1997.vercel.app', hosting: 'vercel' },
+  { name: 'Centrale inlog', repo: 'SignInKitV1', url: 'https://auth.sjoerdvanloon.nl', hosting: 'vercel' },
+  { name: 'SjoerdUi-documentatie', repo: 'SjoerdUiV1', url: 'https://ui.sjoerdvanloon.nl', hosting: 'vercel' }
 ];
 
 // branch: the production branch when it is not 'main'.
@@ -49,5 +52,10 @@ export const libraries = [
   { name: 'FriendsAreForever', repo: 'FriendsAreForeverV1' },
   { name: 'SimilarKit', repo: 'SimilarKitV1' },
   { name: 'AdminKit', repo: 'AdminKitV1' },
-  { name: 'AssetKit', repo: 'AssetKitV1' }
+  { name: 'AssetKit', repo: 'AssetKitV1' },
+  { name: 'AppKeys', repo: 'AppKeysV1' },
+  { name: 'JobKit', repo: 'JobKitV1' },
+  { name: 'RestoreKit', repo: 'RestoreKitV1' },
+  { name: 'GameSimulatorKit', repo: 'GameSimulatorKitV1' },
+  { name: 'AiKit', repo: 'AiKitV1' }
 ];

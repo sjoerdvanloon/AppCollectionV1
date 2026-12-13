@@ -82,12 +82,32 @@ test('rejects malformed version documents', async () => {
 });
 
 test('status config points at HTTPS apps with known hosting and unique repos', () => {
-  const repos = [...apps, ...libraries].map(x => x.repo);
-  assert.equal(new Set(repos).size, repos.length);
+  // A repository can hold a library and an app (SignInKit and the central sign-in), so unique per list.
+  for (const entries of [apps, libraries]) assert.equal(new Set(entries.map(x => x.repo)).size, entries.length);
+  assert.equal(new Set([...apps, ...libraries].map(x => x.name)).size, apps.length + libraries.length);
   for (const a of apps) {
     assert.equal(new URL(a.url).protocol, 'https:', a.name);
     assert.ok(['vercel', 'sites'].includes(a.hosting), a.name);
   }
+});
+
+// Keeps the two lists in step: the scan of 13 December 2026 found five libraries and three apps missing on /status.
+test('every hosted app and every building block in the catalogue is on the status page, and the other way round', async () => {
+  const context = { window: {} };
+  vm.runInNewContext(await readFile('dist/projects.js', 'utf8'), context);
+  const projects = context.window.projects;
+  const repo = p => p.source?.split('/').pop();
+  const appRepos = new Set(apps.map(a => a.repo)), libraryRepos = new Set(libraries.map(l => l.repo));
+  for (const p of projects.filter(p => p.source)) {
+    if (p.kind === 'library') assert.ok(libraryRepos.has(repo(p)), `${p.name}: add ${repo(p)} to libraries in status/apps.mjs`);
+    else if (p.url) {
+      const row = apps.find(a => a.repo === repo(p));
+      assert.ok(row, `${p.name}: add ${repo(p)} to apps in status/apps.mjs`);
+      assert.equal(new URL(p.url).origin, new URL(row.url).origin, `${p.name}: the card and the status page use the same address`);
+    }
+  }
+  const cards = new Set(projects.map(repo));
+  for (const r of [...appRepos, ...libraryRepos]) assert.ok(cards.has(r), `${r}: add a card to dist/projects.js`);
 });
 
 test('status page references existing assets and valid JavaScript', async () => {
