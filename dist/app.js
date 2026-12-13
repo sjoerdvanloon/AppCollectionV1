@@ -59,7 +59,7 @@
           ${isBlock(p) ? '' : `<span class="category-badge category-${p.category.toLowerCase()}">${escapeHTML(p.category)}</span>`}${p.kind === 'library' ? '<span class="status">Module</span>' : p.kind === 'service' ? '<span class="status">Gedeelde service</span>' : p.local ? '<span class="status">Alleen lokaal</span>' : !p.url ? '<span class="status">Nog niet live</span>' : ''}
           <p class="card-description">${escapeHTML(p.description)}</p>
           <div class="tags card-tags">${p.stack.slice(0,3).map(techTag).join('')}</div></div>
-          <div class="cardlinks">${link(p.url,'Open app','open-app')}${link(p.source,'Code','source-link','code')}${link(docs,'Handleiding','docs-link','book')}<button class="details-button" data-project="${index}">Details <span aria-hidden="true">+</span></button></div>
+          <div class="cardlinks">${link(p.url,'Open app','open-app')}${link(p.example,'Voorbeeld','open-app')}${link(p.source,'Code','source-link','code')}${link(docs,'Handleiding','docs-link','book')}<button class="details-button" data-project="${index}">Details <span aria-hidden="true">+</span></button></div>
         </div></article>`;
     }).join('');
     document.querySelector('#empty').hidden = Boolean(filtered.length);
@@ -107,7 +107,7 @@
   });
   // The open project is in the address, so it can be shared and Back from a technique page returns to it.
   function openProject(p) {
-    document.querySelector('#detail-content').innerHTML = `${art(p)}<p class="eyebrow">${escapeHTML(p.category)}</p><h2 id="dialog-title">${escapeHTML(p.name)}</h2><p class="dialogdesc">${escapeHTML(p.description)}</p><h3>Zo gebruik je het</h3><p>${escapeHTML(p.usage)}</p><h3>Tech stack</h3><div class="tags">${p.stack.length ? p.stack.map(techTag).join('') : '<p>Nog niet vastgelegd.</p>'}</div><h3>Alle links</h3><div class="detaillinks">${link(p.url,'Open website')}${link(p.source,'Bekijk broncode','','code')}${link(p.docs || (p.source ? p.source+'#readme' : null),'Handleiding / README','','book')}</div>${(!p.url && p.kind !== 'library' && !p.local) || !p.source ? `<p class="missing">${[!p.url && p.kind !== 'library' && !p.local ? 'Live link ontbreekt nog.' : '',!p.source ? 'Broncodelink ontbreekt nog.' : ''].filter(Boolean).join(' ')}</p>` : ''}`;
+    document.querySelector('#detail-content').innerHTML = `${art(p)}<p class="eyebrow">${escapeHTML(p.category)}</p><h2 id="dialog-title">${escapeHTML(p.name)}</h2><p class="dialogdesc">${escapeHTML(p.description)}</p><h3>Zo gebruik je het</h3><p>${escapeHTML(p.usage)}</p><h3>Tech stack</h3><div class="tags">${p.stack.length ? p.stack.map(techTag).join('') : '<p>Nog niet vastgelegd.</p>'}</div><h3>Alle links</h3><div class="detaillinks">${link(p.url,'Open website')}${link(p.example,'Bekijk een voorbeeld')}${link(p.source,'Bekijk broncode','','code')}${link(p.docs || (p.source ? p.source+'#readme' : null),'Handleiding / README','','book')}</div>${(!p.url && p.kind !== 'library' && !p.local) || !p.source ? `<p class="missing">${[!p.url && p.kind !== 'library' && !p.local ? 'Live link ontbreekt nog.' : '',!p.source ? 'Broncodelink ontbreekt nog.' : ''].filter(Boolean).join(' ')}</p>` : ''}`;
     dialog.setAttribute('aria-labelledby','dialog-title');
     if (!dialog.open) dialog.showModal();
     history.replaceState(null, '', `#project-${slug(p.name)}`);
