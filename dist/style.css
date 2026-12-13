@@ -33,3 +33,9 @@
   .secret-baby:hover img, .secret-baby:focus-visible img { animation: none; }
 }
 @media print { .secret-baby { display: none; } }
+/* Tech tags link to the technique pages (tech.html). */
+.tags a{font-size:9px;border:1px solid var(--line);padding:4px 7px;border-radius:3px;color:#636858}.tags a:hover{text-decoration:underline;text-underline-offset:2px}
+[data-layout=compact] .tags a{background:#e5edf0;border:0;color:#365b6c;border-radius:15px}[data-layout=compact] .tags a:hover{background:#d3e1e6}
+dialog .tags{gap:7px}dialog .tags a,[data-layout=compact] dialog .tags a{font-size:12px;padding:6px 11px}
+.tech-index{font-size:12px;text-decoration:underline;text-underline-offset:3px;text-decoration-color:#b9bfae}.tech-index:hover{text-decoration-color:currentColor}
+@media(pointer:coarse){.tags a,[data-layout=compact] .tags a{font-size:11px;padding:6px 10px}}
