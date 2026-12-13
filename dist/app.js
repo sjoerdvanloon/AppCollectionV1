@@ -19,6 +19,8 @@
   function slug(name) {
     return name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
   }
+  // Same addresses as techniques.js, which this page does not load.
+  const techTag = name => `<a href="tech.html?t=${slug(name.replace('#', '-sharp'))}" title="${escapeHTML(name)}: voor- en nadelen en alternatieven (Engels)">${escapeHTML(name)}</a>`;
   function art(p) {
     const hasTile = Object.hasOwn(artwork, p.name);
     const tile = hasTile ? artwork[p.name] : 13;
@@ -56,7 +58,7 @@
           <div class="cardinfo"><div class="cardhead"><h3><button class="title-button" data-project="${index}">${escapeHTML(p.name)}</button></h3></div>
           ${isBlock(p) ? '' : `<span class="category-badge category-${p.category.toLowerCase()}">${escapeHTML(p.category)}</span>`}${p.kind === 'library' ? '<span class="status">Module</span>' : p.kind === 'service' ? '<span class="status">Gedeelde service</span>' : p.local ? '<span class="status">Alleen lokaal</span>' : !p.url ? '<span class="status">Nog niet live</span>' : ''}
           <p class="card-description">${escapeHTML(p.description)}</p>
-          <div class="tags card-tags">${p.stack.slice(0,3).map(t => `<span>${escapeHTML(t)}</span>`).join('')}</div></div>
+          <div class="tags card-tags">${p.stack.slice(0,3).map(techTag).join('')}</div></div>
           <div class="cardlinks">${link(p.url,'Open app','open-app')}${link(p.source,'Code','source-link','code')}${link(docs,'Handleiding','docs-link','book')}<button class="details-button" data-project="${index}">Details <span aria-hidden="true">+</span></button></div>
         </div></article>`;
     }).join('');
@@ -78,7 +80,7 @@
     render();
   }
   document.querySelector('.filters').innerHTML = categories.map(c => `<button type="button" aria-pressed="${c === 'Alles'}" data-filter="${c}"${c === 'Bouwstenen' ? ' class="filter-blocks"' : ''}>${c === 'Favorieten' ? '☆ ' : ''}${c}</button>`).join('');
-  window.addEventListener('hashchange', () => { const want = location.hash === '#bouwstenen' ? 'Bouwstenen' : 'Alles'; if ((want === 'Bouwstenen') !== (category === 'Bouwstenen')) chooseCategory(want, false); });
+  window.addEventListener('hashchange', () => { if (openFromHash()) return; const want = location.hash === '#bouwstenen' ? 'Bouwstenen' : 'Alles'; if ((want === 'Bouwstenen') !== (category === 'Bouwstenen')) chooseCategory(want, false); });
   document.querySelector('.filters').addEventListener('click', e => { const button = e.target.closest('[data-filter]'); if (button) chooseCategory(button.dataset.filter); });
   document.querySelector('.layout-switch').addEventListener('click', e => {
     const button = e.target.closest('[data-layout-choice]');
@@ -101,10 +103,24 @@
     }
     const button = e.target.closest('[data-project]');
     if (!button) return;
-    const p = projects[Number(button.dataset.project)];
-    document.querySelector('#detail-content').innerHTML = `${art(p)}<p class="eyebrow">${escapeHTML(p.category)}</p><h2 id="dialog-title">${escapeHTML(p.name)}</h2><p class="dialogdesc">${escapeHTML(p.description)}</p><h3>Zo gebruik je het</h3><p>${escapeHTML(p.usage)}</p><h3>Tech stack</h3><div class="tags">${p.stack.length ? p.stack.map(s => `<span>${escapeHTML(s)}</span>`).join('') : '<p>Nog niet vastgelegd.</p>'}</div><h3>Alle links</h3><div class="detaillinks">${link(p.url,'Open website')}${link(p.source,'Bekijk broncode','','code')}${link(p.docs || (p.source ? p.source+'#readme' : null),'Handleiding / README','','book')}</div>${(!p.url && p.kind !== 'library' && !p.local) || !p.source ? `<p class="missing">${[!p.url && p.kind !== 'library' && !p.local ? 'Live link ontbreekt nog.' : '',!p.source ? 'Broncodelink ontbreekt nog.' : ''].filter(Boolean).join(' ')}</p>` : ''}`;
+    openProject(projects[Number(button.dataset.project)]);
+  });
+  // The open project is in the address, so it can be shared and Back from a technique page returns to it.
+  function openProject(p) {
+    document.querySelector('#detail-content').innerHTML = `${art(p)}<p class="eyebrow">${escapeHTML(p.category)}</p><h2 id="dialog-title">${escapeHTML(p.name)}</h2><p class="dialogdesc">${escapeHTML(p.description)}</p><h3>Zo gebruik je het</h3><p>${escapeHTML(p.usage)}</p><h3>Tech stack</h3><div class="tags">${p.stack.length ? p.stack.map(techTag).join('') : '<p>Nog niet vastgelegd.</p>'}</div><h3>Alle links</h3><div class="detaillinks">${link(p.url,'Open website')}${link(p.source,'Bekijk broncode','','code')}${link(p.docs || (p.source ? p.source+'#readme' : null),'Handleiding / README','','book')}</div>${(!p.url && p.kind !== 'library' && !p.local) || !p.source ? `<p class="missing">${[!p.url && p.kind !== 'library' && !p.local ? 'Live link ontbreekt nog.' : '',!p.source ? 'Broncodelink ontbreekt nog.' : ''].filter(Boolean).join(' ')}</p>` : ''}`;
     dialog.setAttribute('aria-labelledby','dialog-title');
-    dialog.showModal();
+    if (!dialog.open) dialog.showModal();
+    history.replaceState(null, '', `#project-${slug(p.name)}`);
+  }
+  function openFromHash() {
+    const p = projects.find(project => location.hash === `#project-${slug(project.name)}`);
+    if (!p) return false;
+    chooseCategory(isBlock(p) ? 'Bouwstenen' : 'Alles', false);
+    openProject(p);
+    return true;
+  }
+  dialog.addEventListener('close', () => {
+    if (location.hash.startsWith('#project-')) history.replaceState(null, '', category === 'Bouwstenen' ? '#bouwstenen' : location.pathname + location.search);
   });
   document.querySelector('.close').addEventListener('click', () => dialog.close());
   dialog.addEventListener('click', e => {
@@ -112,5 +128,6 @@
     const rect = dialog.getBoundingClientRect();
     if (e.clientX < rect.left || e.clientX > rect.right || e.clientY < rect.top || e.clientY > rect.bottom) dialog.close();
   });
-  applyView(); chooseCategory(location.hash === '#bouwstenen' ? 'Bouwstenen' : 'Alles', false);
+  applyView();
+  if (!openFromHash()) chooseCategory(location.hash === '#bouwstenen' ? 'Bouwstenen' : 'Alles', false);
 })();

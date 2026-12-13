@@ -8,6 +8,10 @@
     {
       "source": "/status",
       "destination": "/status.html"
+    },
+    {
+      "source": "/tech",
+      "destination": "/tech.html"
     }
   ]
 }
