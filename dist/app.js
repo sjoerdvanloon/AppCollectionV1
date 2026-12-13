@@ -6,7 +6,7 @@
   let category = 'Alles';
   // Building blocks: modules apps build in (kind 'library') and shared services they call (kind 'service').
   const isBlock = p => p.kind === 'library' || p.kind === 'service';
-  const inCategory = p => category === 'Alles' || (category === 'Favorieten' ? favorites.has(p.name) : p.category === category);
+  const inCategory = p => category === 'Alles' || (category === 'Favorieten' ? favorites.has(p.name) : category === 'Uitleg' ? Boolean(p.lesson) : p.category === category);
   const favorites = new Set(preferences.favorites);
   const escapeHTML = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const icons = {
@@ -43,7 +43,7 @@
   }
   function render() {
     const query = search.value.trim().toLocaleLowerCase('nl');
-    const shelfProjects = projects.filter(p => category === 'Bouwstenen' ? isBlock(p) : category === 'Favorieten' || !isBlock(p));
+    const shelfProjects = projects.filter(p => category === 'Bouwstenen' ? isBlock(p) : ['Favorieten','Uitleg'].includes(category) || !isBlock(p));
     const filtered = shelfProjects.filter(p => inCategory(p) && [p.name,p.description,...p.stack].join(' ').toLocaleLowerCase('nl').includes(query));
     filtered.sort((a,b) => Number(favorites.has(b.name)) - Number(favorites.has(a.name)));
     grid.innerHTML = filtered.map(p => {
@@ -59,7 +59,7 @@
           ${isBlock(p) ? '' : `<span class="category-badge category-${p.category.toLowerCase()}">${escapeHTML(p.category)}</span>`}${p.kind === 'library' ? '<span class="status">Module</span>' : p.kind === 'service' ? '<span class="status">Gedeelde service</span>' : p.local ? '<span class="status">Alleen lokaal</span>' : !p.url ? '<span class="status">Nog niet live</span>' : ''}
           <p class="card-description">${escapeHTML(p.description)}</p>
           <div class="tags card-tags">${p.stack.slice(0,3).map(techTag).join('')}</div></div>
-          <div class="cardlinks">${link(p.url,'Open app','open-app')}${link(p.example,'Voorbeeld','open-app')}${link(p.source,'Code','source-link','code')}${link(docs,'Handleiding','docs-link','book')}<button class="details-button" data-project="${index}">Details <span aria-hidden="true">+</span></button></div>
+          <div class="cardlinks">${link(p.url,'Open app','open-app')}${link(p.example,'Voorbeeld','open-app')}${link(p.lesson,'Zo werkt het','open-app')}${link(p.source,'Code','source-link','code')}${link(docs,'Handleiding','docs-link','book')}<button class="details-button" data-project="${index}">Details <span aria-hidden="true">+</span></button></div>
         </div></article>`;
     }).join('');
     document.querySelector('#empty').hidden = Boolean(filtered.length);
@@ -68,19 +68,23 @@
     document.querySelector('#total').textContent = filtered.length === shelfProjects.length ? `${shelfProjects.length} ${noun}` : `${filtered.length} van ${shelfProjects.length}`;
   }
   // Bouwstenen (modules and shared services) is a category of its own; Alles shows the apps and tools without them.
-  const categories = ['Alles','Spellen','Creatief','Muziek','AI','Tools','Experimenten','Favorieten','Bouwstenen'];
+  const categories = ['Alles','Spellen','Creatief','Muziek','AI','Tools','Experimenten','Uitleg','Favorieten','Bouwstenen'];
+  // The two filters with an address of their own, so they can be linked.
+  const addresses = {Bouwstenen:'#bouwstenen',Uitleg:'#uitleg'};
+  const addressed = () => Object.keys(addresses).find(name => addresses[name] === location.hash) || 'Alles';
+  const address = () => addresses[category] || location.pathname + location.search;
   function chooseCategory(value, updateHash = true) {
     category = categories.includes(value) ? value : 'Alles';
     const blocks = category === 'Bouwstenen';
     document.querySelectorAll('[data-filter]').forEach(button => button.setAttribute('aria-pressed', button.dataset.filter === category));
-    document.querySelector('#shelf-title').textContent = blocks ? 'Bouwstenen' : 'Alle projecten';
+    document.querySelector('#shelf-title').textContent = blocks ? 'Bouwstenen' : category === 'Uitleg' ? 'Zo werkt het: uitleg met demo’s' : 'Alle projecten';
     document.querySelector('#shelf-intro').hidden = !blocks;
     search.placeholder = blocks ? 'Zoek een module of techniek…' : 'Zoek een project of techniek…';
-    if (updateHash) history.replaceState(null, '', blocks ? '#bouwstenen' : location.pathname + location.search);
+    if (updateHash) history.replaceState(null, '', address());
     render();
   }
   document.querySelector('.filters').innerHTML = categories.map(c => `<button type="button" aria-pressed="${c === 'Alles'}" data-filter="${c}"${c === 'Bouwstenen' ? ' class="filter-blocks"' : ''}>${c === 'Favorieten' ? '☆ ' : ''}${c}</button>`).join('');
-  window.addEventListener('hashchange', () => { if (openFromHash()) return; const want = location.hash === '#bouwstenen' ? 'Bouwstenen' : 'Alles'; if ((want === 'Bouwstenen') !== (category === 'Bouwstenen')) chooseCategory(want, false); });
+  window.addEventListener('hashchange', () => { if (openFromHash()) return; const want = addressed(); if (want !== category && (want !== 'Alles' || addresses[category])) chooseCategory(want, false); });
   document.querySelector('.filters').addEventListener('click', e => { const button = e.target.closest('[data-filter]'); if (button) chooseCategory(button.dataset.filter); });
   document.querySelector('.layout-switch').addEventListener('click', e => {
     const button = e.target.closest('[data-layout-choice]');
@@ -107,7 +111,7 @@
   });
   // The open project is in the address, so it can be shared and Back from a technique page returns to it.
   function openProject(p) {
-    document.querySelector('#detail-content').innerHTML = `${art(p)}<p class="eyebrow">${escapeHTML(p.category)}</p><h2 id="dialog-title">${escapeHTML(p.name)}</h2><p class="dialogdesc">${escapeHTML(p.description)}</p><h3>Zo gebruik je het</h3><p>${escapeHTML(p.usage)}</p><h3>Tech stack</h3><div class="tags">${p.stack.length ? p.stack.map(techTag).join('') : '<p>Nog niet vastgelegd.</p>'}</div><h3>Alle links</h3><div class="detaillinks">${link(p.url,'Open website')}${link(p.example,'Bekijk een voorbeeld')}${link(p.source,'Bekijk broncode','','code')}${link(p.docs || (p.source ? p.source+'#readme' : null),'Handleiding / README','','book')}</div>${(!p.url && p.kind !== 'library' && !p.local) || !p.source ? `<p class="missing">${[!p.url && p.kind !== 'library' && !p.local ? 'Live link ontbreekt nog.' : '',!p.source ? 'Broncodelink ontbreekt nog.' : ''].filter(Boolean).join(' ')}</p>` : ''}`;
+    document.querySelector('#detail-content').innerHTML = `${art(p)}<p class="eyebrow">${escapeHTML(p.category)}</p><h2 id="dialog-title">${escapeHTML(p.name)}</h2><p class="dialogdesc">${escapeHTML(p.description)}</p><h3>Zo gebruik je het</h3><p>${escapeHTML(p.usage)}</p><h3>Tech stack</h3><div class="tags">${p.stack.length ? p.stack.map(techTag).join('') : '<p>Nog niet vastgelegd.</p>'}</div><h3>Alle links</h3><div class="detaillinks">${link(p.url,'Open website')}${link(p.example,'Bekijk een voorbeeld')}${link(p.lesson,'Zo werkt het: uitleg met demo’s')}${link(p.source,'Bekijk broncode','','code')}${link(p.docs || (p.source ? p.source+'#readme' : null),'Handleiding / README','','book')}</div>${(!p.url && p.kind !== 'library' && !p.local) || !p.source ? `<p class="missing">${[!p.url && p.kind !== 'library' && !p.local ? 'Live link ontbreekt nog.' : '',!p.source ? 'Broncodelink ontbreekt nog.' : ''].filter(Boolean).join(' ')}</p>` : ''}`;
     dialog.setAttribute('aria-labelledby','dialog-title');
     if (!dialog.open) dialog.showModal();
     history.replaceState(null, '', `#project-${slug(p.name)}`);
@@ -120,7 +124,7 @@
     return true;
   }
   dialog.addEventListener('close', () => {
-    if (location.hash.startsWith('#project-')) history.replaceState(null, '', category === 'Bouwstenen' ? '#bouwstenen' : location.pathname + location.search);
+    if (location.hash.startsWith('#project-')) history.replaceState(null, '', address());
   });
   document.querySelector('.close').addEventListener('click', () => dialog.close());
   dialog.addEventListener('click', e => {
@@ -129,5 +133,5 @@
     if (e.clientX < rect.left || e.clientX > rect.right || e.clientY < rect.top || e.clientY > rect.bottom) dialog.close();
   });
   applyView();
-  if (!openFromHash()) chooseCategory(location.hash === '#bouwstenen' ? 'Bouwstenen' : 'Alles', false);
+  if (!openFromHash()) chooseCategory(addressed(), false);
 })();
