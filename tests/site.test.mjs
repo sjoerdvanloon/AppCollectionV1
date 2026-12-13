@@ -15,7 +15,7 @@ test('catalogue has unique projects, valid categories and HTTPS links', async ()
     assert.ok(['Spellen','Creatief','Muziek','AI','Tools','Experimenten','Bouwstenen'].includes(p.category), p.name);
     assert.equal(p.category === 'Bouwstenen', Boolean(p.kind), `${p.name}: Bouwstenen holds exactly the modules and services`);
     assert.ok(Array.isArray(p.stack), p.name);
-    for (const url of [p.url, p.source, p.docs].filter(Boolean)) assert.equal(new URL(url).protocol, 'https:', p.name);
+    for (const url of [p.url, p.example, p.source, p.docs].filter(Boolean)) assert.equal(new URL(url).protocol, 'https:', p.name);
   }
 });
 
@@ -27,6 +27,7 @@ test('building blocks and local-only tools are marked consistently', async () =>
     assert.ok([undefined, 'library', 'service'].includes(p.kind), p.name);
     if (p.kind) assert.ok(p.source, `${p.name}: a building block links its source`);
     if (p.kind === 'library') assert.equal(p.url, null, `${p.name}: a module has no app of its own`);
+    if (p.example) assert.equal(p.kind, 'library', `${p.name}: only a module links an example, an app has its url`);
     if (p.kind === 'service') assert.ok(p.url, `${p.name}: a shared service has a hosted address`);
     if (p.local) assert.ok(!p.url && !p.kind, `${p.name}: a local-only tool has no live link`);
   }
