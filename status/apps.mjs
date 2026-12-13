@@ -29,6 +29,7 @@ export const apps = [
   { name: 'TsSynth', repo: 'TsSynthV1', url: 'https://synth.sjoerdvanloon.nl', hosting: 'vercel' },
   { name: 'Arcade', repo: 'ArcadeV1', url: 'https://arcade.sjoerdvanloon.nl', hosting: 'vercel' },
   { name: 'Voxel Siege', repo: 'VoxelSiegeV1', url: 'https://voxelsiegev1.vercel.app', hosting: 'vercel' },
+  { name: 'Capybutts', repo: 'CapybuttsV1', url: 'https://capybuttsv1.vercel.app', hosting: 'vercel' },
   { name: 'Most Horrible Personal Page 1997', repo: 'MostHorriblePersonalPage1997', url: 'https://most-horrible-personal-page-1997.vercel.app', hosting: 'vercel' },
   { name: 'Voltage Lab', repo: 'VoltageLabV1', url: 'https://voltage-lab-synth.sjoerdvanloon83.chatgpt.site', hosting: 'sites' },
   { name: 'Pick a Pen: Crypts', repo: 'PickAPenCryptsV1', url: 'https://crypts-pass-and-play.sjoerdvanloon83.chatgpt.site', hosting: 'sites' },
