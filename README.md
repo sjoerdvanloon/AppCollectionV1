@@ -35,7 +35,7 @@ To illustrate a new project, save a 512 × 512 WebP as `dist/assets/illustration
 Categories: Spellen, Creatief, Muziek, AI, Tools, Experimenten and **Bouwstenen** (building blocks): the shared modules and services the apps are built from. **Alles** shows every app and tool but leaves the building blocks out. They have their own filter at the end of the row, and `#bouwstenen` in the URL opens it.
 
 In `dist/projects.js`, a building block has `category: 'Bouwstenen'` and a `kind`:
-- `kind: 'library'` marks a module you build into an app. The card says Module and keeps `url` empty.
+- `kind: 'library'` marks a module you build into an app. The card says Module and keeps `url` empty. With `example`, the card gets a Voorbeeld link to a public page where the module can be seen at work (AssetKit: Voxel Siege's catalogue).
 - `kind: 'service'` marks a shared hosted service, such as ErrorLog or FeedbackKit. It keeps its `url`.
 
 A tool that only runs on your own computer has `local: true` and no `url`; its card says Alleen lokaal (HomeNetwork). `tests/site.test.mjs` checks these rules.
