@@ -15,7 +15,7 @@ test('catalogue has unique projects, valid categories and HTTPS links', async ()
     assert.ok(['Spellen','Creatief','Muziek','AI','Tools','Experimenten','Bouwstenen'].includes(p.category), p.name);
     assert.equal(p.category === 'Bouwstenen', Boolean(p.kind), `${p.name}: Bouwstenen holds exactly the modules and services`);
     assert.ok(Array.isArray(p.stack), p.name);
-    for (const url of [p.url, p.example, p.source, p.docs].filter(Boolean)) assert.equal(new URL(url).protocol, 'https:', p.name);
+    for (const url of [p.url, p.example, p.lesson, p.source, p.docs].filter(Boolean)) assert.equal(new URL(url).protocol, 'https:', p.name);
   }
 });
 
@@ -32,6 +32,25 @@ test('building blocks and local-only tools are marked consistently', async () =>
     if (p.local) assert.ok(!p.url && !p.kind, `${p.name}: a local-only tool has no live link`);
   }
   assert.ok(projects.some(p => p.kind) && projects.some(p => !p.kind), 'there are apps and building blocks');
+});
+
+test('the Uitleg filter shows every project with a lesson, each with its link', async () => {
+  const context = { window: {} };
+  vm.runInNewContext(await readFile('dist/projects.js', 'utf8'), context);
+  const projects = context.window.projects;
+  const lessons = projects.filter(p => p.lesson);
+  assert.deepEqual(Array.from(lessons, p => p.name).sort(), ['Capybutts','ClusterLab','Delivery','Sneeuwbaard','Tegelvania','Voxel Siege']);
+  const grid = { addEventListener() {} };
+  const controls = { value: '', addEventListener() {} };
+  new vm.Script(await readFile('dist/app.js', 'utf8')).runInNewContext({
+    projects,
+    location: { hash: '#uitleg' },
+    window: { AppPreferences: { current: { favorites: [] } }, addEventListener() {} },
+    document: { documentElement: { dataset: {} }, querySelector: selector => selector === '#grid' ? grid : controls, querySelectorAll: () => [] },
+  });
+  assert.equal(grid.innerHTML.split('<article').length - 1, lessons.length);
+  assert.equal(grid.innerHTML.split('Zo werkt het').length - 1, lessons.length);
+  for (const p of lessons) assert.ok(grid.innerHTML.includes(`href="${p.lesson}"`), p.name);
 });
 
 test('HTML references existing local assets and valid JavaScript', async () => {
