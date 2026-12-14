@@ -61,5 +61,6 @@ export const libraries = [
   { name: 'JobKit', repo: 'JobKitV1' },
   { name: 'RestoreKit', repo: 'RestoreKitV1' },
   { name: 'GameSimulatorKit', repo: 'GameSimulatorKitV1' },
-  { name: 'AiKit', repo: 'AiKitV1' }
+  { name: 'AiKit', repo: 'AiKitV1' },
+  { name: 'VendorKit', repo: 'VendorKit' }
 ];
