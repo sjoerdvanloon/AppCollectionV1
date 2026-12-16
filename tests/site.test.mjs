@@ -39,7 +39,7 @@ test('the Uitleg filter shows every project with a lesson, each with its link', 
   vm.runInNewContext(await readFile('dist/projects.js', 'utf8'), context);
   const projects = context.window.projects;
   const lessons = projects.filter(p => p.lesson);
-  assert.deepEqual(Array.from(lessons, p => p.name).sort(), ['CapyBooty','ClusterLab','Delivery','Sneeuwbaard','Tegelvania','Voxel Siege']);
+  assert.deepEqual(Array.from(lessons, p => p.name).sort(), ['CapyBooty','ClusterLab','Delivery','Render Lab','Sneeuwbaard','Tegelvania','Voxel Siege']);
   const grid = { addEventListener() {} };
   const controls = { value: '', addEventListener() {} };
   new vm.Script(await readFile('dist/app.js', 'utf8')).runInNewContext({
