@@ -100,6 +100,8 @@ test('every hosted app and every building block in the catalogue is on the statu
   const appRepos = new Set(apps.map(a => a.repo)), libraryRepos = new Set(libraries.map(l => l.repo));
   for (const p of projects.filter(p => p.source)) {
     if (p.kind === 'library') assert.ok(libraryRepos.has(repo(p)), `${p.name}: add ${repo(p)} to libraries in status/apps.mjs`);
+    // The status page runs online and cannot reach an app on the home network.
+    else if (p.home) assert.ok(!appRepos.has(repo(p)), `${p.name}: a home-network app stays out of status/apps.mjs`);
     else if (p.url) {
       const row = apps.find(a => a.repo === repo(p));
       assert.ok(row, `${p.name}: add ${repo(p)} to apps in status/apps.mjs`);

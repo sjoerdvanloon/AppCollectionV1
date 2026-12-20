@@ -56,7 +56,7 @@
         <div class="cardbody">
           <button class="thumbnail-button" data-project="${index}" aria-label="Details van ${escapeHTML(p.name)}">${art(p)}</button>
           <div class="cardinfo"><div class="cardhead"><h3><button class="title-button" data-project="${index}">${escapeHTML(p.name)}</button></h3></div>
-          ${isBlock(p) ? '' : `<span class="category-badge category-${p.category.toLowerCase()}">${escapeHTML(p.category)}</span>`}${p.kind === 'library' ? '<span class="status">Module</span>' : p.kind === 'service' ? '<span class="status">Gedeelde service</span>' : p.local ? '<span class="status">Alleen lokaal</span>' : !p.url ? '<span class="status">Nog niet live</span>' : ''}
+          ${isBlock(p) ? '' : `<span class="category-badge category-${p.category.toLowerCase()}">${escapeHTML(p.category)}</span>`}${p.kind === 'library' ? '<span class="status">Module</span>' : p.kind === 'service' ? '<span class="status">Gedeelde service</span>' : p.local ? '<span class="status">Alleen lokaal</span>' : p.home ? '<span class="status">Alleen thuisnetwerk</span>' : !p.url ? '<span class="status">Nog niet live</span>' : ''}
           <p class="card-description">${escapeHTML(p.description)}</p>
           <div class="tags card-tags">${p.stack.slice(0,3).map(techTag).join('')}</div></div>
           <div class="cardlinks">${link(p.url,'Open app','open-app')}${link(p.example,'Voorbeeld','open-app')}${link(p.lesson,'Zo werkt het','open-app')}${link(p.source,'Code','source-link','code')}${link(docs,'Handleiding','docs-link','book')}<button class="details-button" data-project="${index}">Details <span aria-hidden="true">+</span></button></div>

@@ -40,7 +40,7 @@ In `dist/projects.js`, a building block has `category: 'Bouwstenen'` and a `kind
 - `kind: 'library'` marks a module you build into an app. The card says Module and keeps `url` empty. With `example`, the card gets a Voorbeeld link to a public page where the module can be seen at work (AssetKit: Voxel Siege's catalogue).
 - `kind: 'service'` marks a shared hosted service, such as ErrorLog or FeedbackKit. It keeps its `url`.
 
-A tool that only runs on your own computer has `local: true` and no `url`; its card says Alleen lokaal (HomeNetwork). `tests/site.test.mjs` checks these rules.
+A tool that only runs on your own computer has `local: true` and no `url`; its card says Alleen lokaal (HomeNetwork). An app that runs on the NAS and answers only inside the home network has `home: true` and its `url`; its card says Alleen thuisnetwerk (RedditSaver). It stays out of `status/apps.mjs`, because the status page cannot reach it. `tests/site.test.mjs` checks these rules.
 
 `#project-<slug>` in the URL opens a project's details, for example `#project-filmagenda`. The slug follows the same rule as the illustration names.
 
