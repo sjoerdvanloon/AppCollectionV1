@@ -63,5 +63,6 @@ export const libraries = [
   { name: 'RestoreKit', repo: 'RestoreKitV1' },
   { name: 'GameSimulatorKit', repo: 'GameSimulatorKitV1' },
   { name: 'AiKit', repo: 'AiKitV1' },
-  { name: 'VendorKit', repo: 'VendorKit' }
+  { name: 'VendorKit', repo: 'VendorKit' },
+  { name: 'ScraperKit', repo: 'ScraperKitV1' }
 ];
