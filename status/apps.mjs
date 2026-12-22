@@ -30,6 +30,7 @@ export const apps = [
   { name: 'Arcade', repo: 'ArcadeV1', url: 'https://arcade.sjoerdvanloon.nl', hosting: 'vercel' },
   { name: 'Voxel Siege', repo: 'VoxelSiegeV1', url: 'https://voxelsiege.sjoerdvanloon.nl', hosting: 'vercel' },
   { name: 'CapyBooty', repo: 'CapybuttsV1', url: 'https://capybutts.sjoerdvanloon.nl', hosting: 'vercel' },
+  { name: 'Familiearchief', repo: 'FamilyArchive', url: 'https://stamboom.sjoerdvanloon.nl', hosting: 'vercel' },
   { name: 'GibLab', repo: 'GibLabV1', url: 'https://giblab.sjoerdvanloon.nl', hosting: 'vercel' },
   { name: 'Most Horrible Personal Page 1997', repo: 'MostHorriblePersonalPage1997', url: 'https://most-horrible-personal-page-1997.vercel.app', hosting: 'vercel' },
   { name: 'Voltage Lab', repo: 'VoltageLabV1', url: 'https://voltage-lab-synth.sjoerdvanloon83.chatgpt.site', hosting: 'sites' },
