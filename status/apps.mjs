@@ -66,5 +66,8 @@ export const libraries = [
   { name: 'AiKit', repo: 'AiKitV1' },
   { name: 'VendorKit', repo: 'VendorKit' },
   { name: 'ScraperKit', repo: 'ScraperKitV1' },
-  { name: 'RepoKit', repo: 'RepoKitV1' }
+  { name: 'RepoKit', repo: 'RepoKitV1' },
+  { name: 'ReviewKit', repo: 'ReviewKitV1' },
+  { name: 'DetailKit', repo: 'DetailKitV1' },
+  { name: 'GraphKit', repo: 'GraphKitV1' }
 ];
