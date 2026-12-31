@@ -70,5 +70,6 @@ export const libraries = [
   { name: 'RepoKit', repo: 'RepoKitV1' },
   { name: 'ReviewKit', repo: 'ReviewKitV1' },
   { name: 'DetailKit', repo: 'DetailKitV1' },
-  { name: 'GraphKit', repo: 'GraphKitV1' }
+  { name: 'GraphKit', repo: 'GraphKitV1' },
+  { name: 'JourneyKit', repo: 'JourneyKitV1' }
 ];
